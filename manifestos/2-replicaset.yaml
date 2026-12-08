@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: meu-replicaset
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web-replicaset
+  template:
+    metadata:
+      labels:
+        app: web-replicaset
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
